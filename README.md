@@ -48,12 +48,12 @@ The result is a clean, interactive dashboard that tells you exactly which claims
 
 > Upload a PDF → Click **Run Fact Check** → Get results in seconds
 
-| Step | What Happens |
-|------|-------------|
-| 📄 **Upload** | Drop a PDF into the upload zone |
-| 🧠 **Extract** | AI identifies all verifiable factual claims |
-| 🌐 **Search** | Each claim is searched against live web sources |
-| ⚖️ **Verify** | AI cross-references evidence and delivers a verdict |
+| Step           | What Happens                                            |
+| -------------- | ------------------------------------------------------- |
+| 📄 **Upload**  | Drop a PDF into the upload zone                         |
+| 🧠 **Extract** | AI identifies all verifiable factual claims             |
+| 🌐 **Search**  | Each claim is searched against live web sources         |
+| ⚖️ **Verify**  | AI cross-references evidence and delivers a verdict     |
 | 📊 **Results** | Interactive table with status, confidence & corrections |
 
 ---
@@ -92,19 +92,22 @@ The result is a clean, interactive dashboard that tells you exactly which claims
 ## ✨ Features
 
 ### Core Pipeline
+
 - **📄 PDF Text Extraction** — Reads any PDF using PyMuPDF, handles corrupted files, empty docs, and image-only PDFs gracefully
 - **🧠 AI Claim Extraction** — Gemini isolates up to 20 verifiable factual claims, filtering out opinions and marketing fluff
 - **🌐 Live Web Evidence** — Tavily searches the web for up to 5 evidence sources per claim
 - **⚖️ AI Verification** — Cross-references each claim against evidence, returning a structured verdict
 
 ### Verdicts
-| Status | Meaning |
-|--------|---------|
-| ✅ **Verified** | Fully supported by evidence |
+
+| Status            | Meaning                                                    |
+| ----------------- | ---------------------------------------------------------- |
+| ✅ **Verified**   | Fully supported by evidence                                |
 | ⚠️ **Inaccurate** | Partially correct — wrong numbers, dates, or outdated info |
-| ❌ **False** | Directly contradicted by evidence or unsupported |
+| ❌ **False**      | Directly contradicted by evidence or unsupported           |
 
 ### Dashboard
+
 - **Summary Cards** — At-a-glance totals for each verdict category
 - **Interactive Table** — Sortable, with confidence shown as progress bars
 - **CSV Export** — One-click download of all results
@@ -115,14 +118,14 @@ The result is a clean, interactive dashboard that tells you exactly which claims
 
 ## 🛠 Tech Stack
 
-| Layer | Technology | Purpose |
-|-------|-----------|---------|
-| **Frontend** | Streamlit | Interactive web dashboard |
-| **LLM** | Google Gemini 2.5 Flash | Claim extraction & verification |
-| **Search** | Tavily Search API | Real-time web evidence retrieval |
-| **PDF Parsing** | PyMuPDF (fitz) | Fast, reliable text extraction |
-| **Data** | Pandas | Results table & CSV export |
-| **Config** | python-dotenv | Secure API key management |
+| Layer           | Technology              | Purpose                          |
+| --------------- | ----------------------- | -------------------------------- |
+| **Frontend**    | Streamlit               | Interactive web dashboard        |
+| **LLM**         | Google Gemini 2.5 Flash | Claim extraction & verification  |
+| **Search**      | Tavily Search API       | Real-time web evidence retrieval |
+| **PDF Parsing** | PyMuPDF (fitz)          | Fast, reliable text extraction   |
+| **Data**        | Pandas                  | Results table & CSV export       |
+| **Config**      | python-dotenv           | Secure API key management        |
 
 ---
 
@@ -234,21 +237,21 @@ fact-check-agent/
 
 ### Module Details
 
-| Module | Input | Output | API Used |
-|--------|-------|--------|----------|
-| `pdf_reader.py` | Streamlit `UploadedFile` | `str` (extracted text) | — |
-| `claim_extractor.py` | `str` (text) | `list[str]` (claims) | Gemini 2.5 Flash |
-| `search.py` | `str` (single claim) | `list[dict]` (evidence) | Tavily Search |
-| `verifier.py` | `str` + `list[dict]` | `dict` (verdict) | Gemini 2.5 Flash |
+| Module               | Input                    | Output                  | API Used         |
+| -------------------- | ------------------------ | ----------------------- | ---------------- |
+| `pdf_reader.py`      | Streamlit `UploadedFile` | `str` (extracted text)  | —                |
+| `claim_extractor.py` | `str` (text)             | `list[str]` (claims)    | Gemini 2.5 Flash |
+| `search.py`          | `str` (single claim)     | `list[dict]` (evidence) | Tavily Search    |
+| `verifier.py`        | `str` + `list[dict]`     | `dict` (verdict)        | Gemini 2.5 Flash |
 
 ---
 
 ## ⚙️ Configuration
 
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `GEMINI_API_KEY` | ✅ Yes | Google Gemini API key for claim extraction and verification |
-| `TAVILY_API_KEY` | ✅ Yes | Tavily API key for web evidence search |
+| Variable         | Required | Description                                                 |
+| ---------------- | -------- | ----------------------------------------------------------- |
+| `GEMINI_API_KEY` | ✅ Yes   | Google Gemini API key for claim extraction and verification |
+| `TAVILY_API_KEY` | ✅ Yes   | Tavily API key for web evidence search                      |
 
 Both keys should be placed in a `.env` file at the project root. The `.gitignore` ensures they are never committed.
 
@@ -256,17 +259,17 @@ Both keys should be placed in a `.env` file at the project root. The `.gitignore
 
 ## 📝 Assessment Submission
 
-| Resource | Link |
-|----------|------|
-| **Deployed App** | `https://your-streamlit-app.streamlit.app` |
+| Resource              | Link                                                |
+| --------------------- | --------------------------------------------------- |
+| **Deployed App**      | `https://your-streamlit-app.streamlit.app`          |
 | **GitHub Repository** | `https://github.com/YOUR_USERNAME/fact-check-agent` |
-| **Demo Video** | _Add demo video link here_ |
+| **Demo Video**        | _Add demo video link here_                          |
 
 ---
 
 ## 👤 Author
 
-**Adarsh Vij**
+**Sayed Musaraf Ali**
 
 ---
 
